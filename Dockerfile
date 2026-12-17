@@ -6,5 +6,5 @@ COPY backend /app/backend
 COPY frontend /app/frontend
 WORKDIR /app/backend
 ENV PYTHONUNBUFFERED=1
-EXPOSE 5000
-CMD ["gunicorn","--workers","2","--threads","4","--timeout","120","--bind","0.0.0.0:5000","app:app"]
+EXPOSE 10000
+CMD ["sh", "-c", "gunicorn --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:${PORT:-10000} app:app"]
