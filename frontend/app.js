@@ -405,7 +405,7 @@ window.fetch=async (input,init={})=>{
           return;
         }
         
-        fetch('http://127.0.0.1:5000/clear_confirmed_timetable', { method: 'POST' })
+       fetch('/clear_confirmed_timetable', { method: 'POST' })
           .then(r => r.json())
           .then(d => {
             if (d.success) {
@@ -475,7 +475,7 @@ window.fetch=async (input,init={})=>{
       // Note: selected slots/date are handled server-side now; do not send start_date
       fd.append('selected_slots', Array.from(selectedSlots).join(','));
 
-      fetch('http://127.0.0.1:5000/generate', { method: 'POST', body: fd })
+      fetch('/generate', { method: 'POST', body: fd })
         .then(async r => {
           const data = await r.json();
           if (!r.ok) throw new Error(data.error || 'Server error');
