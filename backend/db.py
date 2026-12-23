@@ -2,6 +2,7 @@ import os
 from pymongo import MongoClient
 from dotenv import load_dotenv
 from datetime import datetime
+import certifi
 from werkzeug.security import generate_password_hash, check_password_hash
 from eligibility import (
     effective_teaching_years,
@@ -174,7 +175,12 @@ def get_db():
                 "Add it to your .env file: MONGODB_URI=mongodb+srv://..."
             )
         try:
-            client = MongoClient(MONGODB_URI, serverSelectionTimeoutMS=5000)
+            client = MongoClient(
+    MONGODB_URI,
+    tls=True,
+    tlsCAFile=certifi.where(),
+    serverSelectionTimeoutMS=10000
+)
             new_db = client[DB_NAME]
             new_db.command("ping")
             db = new_db
